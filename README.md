@@ -1,14 +1,23 @@
-# HarborView | Which retention actions fit a 60-hour budget?
+# HarborView | Employee Attrition & Business Analytics
 
-[View the 15-slide group presentation](Presentation.pdf) · [View the dashboard image](dashboard.png)
+**Akash Radhakrishna Pillai · Excel descriptive analysis and Tableau dashboard development**  
+QM410E Business Analytics · Rennes School of Business · Group case study
 
-Revenue fell from $49.0M to $44.3M. Management had $18,000 and 60 staff hours to respond. Were experienced employees leaving because of issues the company could address? Could lost orders explain the sales decline independently?
+[Explore the dashboard](dashboard.png) · [Download the Excel analysis](HarborView_Analysis.xlsx) · [View the presentation](Presentation.pdf)
 
-**Our recommendation was to spend $8,500 and use 58 hours** on a Production retention pilot and a review of lost orders. Only two hours would remain, so the unused $9,500 could not fund another proposed action within the time limit.
+## The business decision
 
-## Where departures were concentrated
+Revenue fell 9.6%, from $49.0 million to $44.3 million. With $18,000 and 60 staff hours available, should management focus on employee retention, investigate lost orders or pursue both?
 
-We used Excel to review 311 HR records from the course dataset and excluded 16 dismissals for cause. We compared 88 voluntary departures with 207 active employees.
+**Our team recommended a Production retention pilot and a lost-order review costing $8,500 and using 58 hours.** My analysis showed where voluntary departures were concentrated. The employee data alone could not explain the sales decline.
+
+## My contribution
+
+I conducted the descriptive analysis in Excel and built the Tableau dashboard. I compared departments and Production teams, examined reported reasons for leaving and compared survey scores for employees who left and those who stayed.
+
+### What the Excel analysis showed
+
+**Production accounted for 75 of 88 voluntary exits (85.2%).** It was also the largest department, so I compared the share of employees who left within each group. Production’s exit share was **2.7 times** that of the other departments combined.
 
 | Group | Voluntary exits | Records included | Exit share |
 |---|---:|---:|---:|
@@ -16,23 +25,34 @@ We used Excel to review 311 HR records from the course dataset and excluded 16 d
 | All other departments | 13 | 94 | 13.8% |
 | Overall | 88 | 295 | 29.8% |
 
-These shares describe the historical sample. Calculating annual turnover would require headcount by period. The data also cannot establish that departures caused the revenue decline.
+The team excluded 16 dismissals for cause from 311 records, leaving 88 voluntary departures and 207 active employees. Exit share is the proportion of included records marked as voluntary departures. An annual turnover rate would require headcount by period.
 
-![Tableau dashboard comparing departments, Production teams, employee survey measures and exit reasons](dashboard.png)
+### Tableau dashboard
 
-## Why we chose a department pilot
+![Tableau dashboard showing exit shares by department and Production team, survey comparisons and reported reasons for leaving](dashboard.png)
 
-In Orange, we compared a decision tree and k-nearest neighbors against a constant classifier using five-fold cross-validation. Predicting that everyone stayed already achieved 70.2% accuracy. The best tree scored 69.8% and identified 29 of 88 leavers. Only 29 of the 59 people flagged actually left, so we avoided using individual predictions to select employees for intervention.
+[Open the full-size image](dashboard.png) · [Download the Tableau workbook](HarborView_Tableau.twbx) · [See slides 4 and 5](Presentation.pdf)
+
+Two findings helped narrow the scope of the pilot.
+
+- **Reported reasons for leaving.** In Production, 17 people left for another position and 14 reported being unhappy. The team proposed clearer promotion criteria and follow-up conversations to investigate team-level concerns.
+- **Satisfaction scores.** Across all departments, leavers averaged 3.90 out of 5 and active employees averaged 3.89. The overall average offered little guidance on where to intervene.
+
+## How the team evaluated the options
+
+### Employee classification and clustering in Orange
+
+In Orange, we compared a decision tree and k-nearest neighbours against a constant classifier using five-fold cross-validation. Predicting that everyone stayed already achieved 70.2% accuracy. The best tree scored 69.8% and identified 29 of 88 leavers. Only 29 of the 59 people flagged actually left, so we avoided using individual predictions to select employees for intervention.
 
 The team also clustered 207 active employees. Two clusters produced the highest silhouette score (0.58). A group of 15 showed lower engagement and more late days. We proposed stay interviews to understand their experience. Cluster membership does not establish that someone will leave.
 
-## How many exits should we plan for?
+### Forecasting Production exits in Excel
 
 Exponential smoothing with α = 0.9 gave the lowest mean absolute error among the tested forecasts over 2013–2018. We used its forecast of roughly seven Production exits for 2019 as a planning estimate.
 
-## How we allocated the budget
+### Allocating the budget with Excel Solver
 
-Excel Solver maximized expected departures avoided subject to the budget and time limits. We required stay interviews and a lost-order review to investigate both issues.
+Excel Solver maximised expected departures avoided subject to the budget and time limits. We required stay interviews and a lost-order review to investigate both issues.
 
 | Selected action | Cost | Hours |
 |---|---:|---:|
@@ -43,9 +63,9 @@ Excel Solver maximized expected departures avoided subject to the budget and tim
 | Review lost orders | $3,000 | 16 |
 | **Total** | **$8,500** | **58** |
 
-The three retention actions address reasons cited by 37 of 75 Production leavers. Assuming the same mix of reasons and 30% effectiveness, the pilot could prevent **6.99 × 37/75 × 0.30 ≈ 1.03 departures** if it works.
+The three retention actions address reasons cited by 37 of 75 Production leavers. Assuming the same mix of reasons and 30% effectiveness, the pilot could prevent **about one departure** (6.99 × 37/75 × 0.30 ≈ 1.03) if it works.
 
-## How does the pilot compare with waiting?
+### Comparing the four options
 
 Using the group’s 50% success assumption, the combined plan has the lowest expected cost. Waiting limits the downside if the actions fail.
 
@@ -56,13 +76,13 @@ Using the group’s 50% success assumption, the combined plan has the lowest exp
 | Customers only | $100,700 | $107,700 |
 | Combined pilot | $98,400 | $113,200 |
 
-The $6,300 expected advantage over waiting is a scenario estimate based on rounded figures from slide 9. The combined plan also minimizes maximum regret across the two scenarios.
+The $6,300 expected advantage over waiting is a scenario estimate based on rounded figures from slide 9. The combined plan also minimises maximum regret across the two scenarios.
 
-## What could change the decision?
+### Sensitivity to the assumptions
 
 At an assumed $14,988 per departure and $14,100 in recovered profit if successful, the plan beats waiting when its chance of success exceeds 28.7%. With no sales recovery, that threshold rises to about 55%. Costs, hours and effectiveness are scenario assumptions. No actual savings were measured.
 
-At the June review, compare voluntary exits against the forecast and check lost-order reasons before expanding the pilot.
+The team proposed a June review of departures to date and reasons for lost orders before expanding the pilot.
 
 ## Explore the original analysis
 
@@ -81,12 +101,12 @@ Download both Orange files into the same folder. Open the workflow in Orange. If
 1. **Model_295** uses Sheet1. Set LeftVoluntarily as the target, use the nine predictors and skip the extra check column if shown. In Test and Score, use stratified five-fold cross-validation. Inspect the depth-three tree in Confusion Matrix with Yes as the positive class.
 2. **Current_207** uses Current_207. Keep EmpID, Department and Position as metadata. Cluster on engagement, satisfaction, absences and days late. Compare normalised k-means solutions from 2 to 8 clusters and inspect the groups in Box Plot.
 
-### Data and limitations
+## Data and limitations
 
 The instructor provided HRDataset_v14.csv for the case. The [public v14 codebook](https://rstudio-pubs-static.s3.amazonaws.com/762456_43a3bdd743c24630bdd04261ef3d9801.html) by Rich Huebner and Carla Patalano describes a synthetic dataset with the same schema. The exact source of the course copy is unconfirmed.
 
 The Tableau package contains its own workbook snapshot. Saved TenureYears values differ from the standalone analysis workbook, while voluntary departure flags agree. Use the standalone Excel workbook for the decision model and verify tenure calculations before comparing tenure-based results.
 
-## Credits
+## Contributors
 
 QM410E Business Analytics group project at Rennes School of Business by Diana Sozinova, Akash Radhakrishna Pillai, Dennis Aglago-Cofie and Wangzheng Wanyan. Original tools included Excel, Solver, Tableau and Orange. The dashboard comes from the group's Tableau analysis of HRDataset_v14.
