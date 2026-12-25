@@ -1,6 +1,6 @@
 # HarborView | Which retention actions fit a 60-hour budget?
 
-[View the 15-slide group presentation](Presentation.pdf) · [Open the Tableau dashboard](dashboard.png)
+[View the 15-slide group presentation](Presentation.pdf) · [View the dashboard image](dashboard.png)
 
 Revenue fell from $49.0M to $44.3M. Management had $18,000 and 60 staff hours to respond. Were experienced employees leaving because of issues the company could address? Could lost orders explain the sales decline independently?
 
@@ -23,6 +23,10 @@ These shares describe the historical sample. Calculating annual turnover would r
 ## Why we chose a department pilot
 
 In Orange, we compared a decision tree and k-nearest neighbors against a constant classifier using five-fold cross-validation. Predicting that everyone stayed already achieved 70.2% accuracy. The best tree scored 69.8% and identified 29 of 88 leavers. Only 29 of the 59 people flagged actually left, so we avoided using individual predictions to select employees for intervention.
+
+The team also clustered 207 active employees. Two clusters produced the highest silhouette score (0.58). A group of 15 showed lower engagement and more late days. We proposed stay interviews to understand their experience. Cluster membership does not establish that someone will leave.
+
+## How many exits should we plan for?
 
 Exponential smoothing with α = 0.9 gave the lowest mean absolute error among the tested forecasts over 2013–2018. We used its forecast of roughly seven Production exits for 2019 as a planning estimate.
 
@@ -60,9 +64,28 @@ At an assumed $14,988 per departure and $14,100 in recovered profit if successfu
 
 At the June review, compare voluntary exits against the forecast and check lost-order reasons before expanding the pilot.
 
-## Reproduce the decision
+## Explore the original analysis
 
-Run `python3 check_plan.py` with Python 3.8+ and no external packages. This portfolio addition checks all 32 combinations of optional actions and recalculates both break-even thresholds. It uses aggregate inputs from the project. Employee records and the original model training files are omitted.
+| Stage | File | What to check |
+|---|---|---|
+| Prepare | [Excel analysis](HarborView_Analysis.xlsx) | Review the Data, Inputs and Data_Quality sheets for source fields, assumptions and exclusions. |
+| Describe | [Tableau workbook](HarborView_Tableau.twbx) | Open the packaged dashboard in Tableau and compare department and team patterns with the Descriptive sheet in Excel. |
+| Predict and cluster | [Orange workflow](HarborView_Orange.ows) and [input workbook](HarborView_Orange_Input.xlsx) | Follow the classification and clustering branches below. |
+| Forecast | Excel, Forecast sheet | Compare moving averages and exponential smoothing using the same six evaluation years. |
+| Optimise and decide | Excel, Knapsack and Decision_Analysis sheets | Maximise avoided departures using binary action choices. Keep both evidence-gathering actions selected and enforce the budget and time limits. Compare the four options under both outcomes. |
+
+### Open the Orange workflow
+
+Download both Orange files into the same folder. Open the workflow in Orange. If prompted, browse to the input workbook in each File widget and confirm the following settings.
+
+1. **Model_295** uses Sheet1. Set LeftVoluntarily as the target, use the nine predictors and skip the extra check column if shown. In Test and Score, use stratified five-fold cross-validation. Inspect the depth-three tree in Confusion Matrix with Yes as the positive class.
+2. **Current_207** uses Current_207. Keep EmpID, Department and Position as metadata. Cluster on engagement, satisfaction, absences and days late. Compare normalised k-means solutions from 2 to 8 clusters and inspect the groups in Box Plot.
+
+### Data and limitations
+
+The instructor provided HRDataset_v14.csv for the case. The [public v14 codebook](https://rstudio-pubs-static.s3.amazonaws.com/762456_43a3bdd743c24630bdd04261ef3d9801.html) by Rich Huebner and Carla Patalano describes a synthetic dataset with the same schema. The exact source of the course copy is unconfirmed.
+
+The Tableau package contains its own workbook snapshot. Saved TenureYears values differ from the standalone analysis workbook, while voluntary departure flags agree. Use the standalone Excel workbook for the decision model and verify tenure calculations before comparing tenure-based results.
 
 ## Credits
 
